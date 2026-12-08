@@ -460,17 +460,6 @@ h1, h2, h3, h4, h5 { font-family: 'Quicksand', sans-serif; font-weight: 700; lin
 .exp-project ul strong { color: var(--text); }
 .tag-main { background: var(--accent); color: var(--on-accent); }
 
-.perf { margin: 0.4rem 0 1rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--panel); color: var(--panel-text); }
-.perf h5 { font-size: 0.95rem; color: var(--panel-text); margin-bottom: 0.7rem; display: flex; gap: 0.45rem; align-items: center; }
-.perf h5 svg { color: var(--panel-accent); }
-.perf-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 0.75rem; font-size: 0.82rem; }
-.perf-row + .perf-row { margin-top: 0.45rem; }
-.perf-row > span:first-child { color: var(--panel-muted); }
-.perf-row .track { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--panel-muted) 30%, transparent); overflow: hidden; }
-.perf-row .track i { display: block; height: 100%; border-radius: 99px; }
-.perf-row.before .track i { width: 100%; background: var(--panel-muted); }
-.perf-row.after .track i { width: 3%; min-width: 10px; background: var(--panel-accent); }
-.perf-row.after b { color: var(--panel-accent); }
 
 /* ── education ── */
 .edu-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.1rem; }
@@ -619,8 +608,6 @@ a.side-link:hover { border-color: var(--accent); }
   .profile-badge.b2 { right: -2%; }
   .mobile-drawer.open { grid-template-columns: 1fr; }
   .exp-project { padding-left: 1.1rem; }
-  .perf-row { grid-template-columns: 46px 1fr; }
-  .perf-row b { grid-column: 2; }
   .edu-card { flex-direction: column; }
 }
 

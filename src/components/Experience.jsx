@@ -1,4 +1,4 @@
-import { PiBriefcaseDuotone, PiCertificateDuotone, PiTimerDuotone, PiMapPinDuotone } from 'react-icons/pi'
+import { PiBriefcaseDuotone, PiCertificateDuotone, PiMapPinDuotone } from 'react-icons/pi'
 import { Reveal } from '../hooks/useReveal'
 import SectionHead from './SectionHead'
 import certificatePDF from '../assets/pdf/certificate.pdf'
@@ -49,11 +49,6 @@ export default function Experience() {
                 <li>Rewrote the price-review loading: from about <strong>28,000 SQL statements (7 s)</strong> to about <strong>500 (under 1 s)</strong>.</li>
                 <li><strong>Co-built the AWS deployment</strong> (EC2, Docker, S3).</li>
               </ul>
-              <div className="perf" aria-label="Price review performance, before and after">
-                <h5><PiTimerDuotone size={18} /> Price review: queries and load time</h5>
-                <div className="perf-row before"><span>Before</span><div className="track"><i /></div><b>~28,000 queries · 7 s</b></div>
-                <div className="perf-row after"><span>After</span><div className="track"><i /></div><b>~500 queries · &lt;1 s</b></div>
-              </div>
               <Pills items={['Frappe', 'ERPNext', 'Python', 'Vue 3', 'MariaDB', 'Keycloak', 'AWS EC2', 'S3', 'Docker']} />
             </div>
 
