@@ -7,6 +7,7 @@ import About from './components/About'
 import TechStack from './components/TechStack'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
+import Education from './components/Education'
 import Hackathons from './components/Hackathons'
 import Certifications from './components/Certifications'
 import Leadership from './components/Leadership'
@@ -28,6 +29,7 @@ export default function App() {
             <TechStack />
             <Projects />
             <Experience />
+            <Education />
             <Hackathons />
             <Certifications />
             <Leadership />

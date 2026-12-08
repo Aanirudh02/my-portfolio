@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState } from 'react'
 
 const ThemeContext = createContext({ theme: 'light', toggleTheme: () => {} })
@@ -9,7 +10,8 @@ function readTheme() {
   } catch {
     /* ignore */
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  // Bright mode is the default; dark only when the visitor chose it with the toggle.
+  return 'light'
 }
 
 export function ThemeProvider({ children }) {

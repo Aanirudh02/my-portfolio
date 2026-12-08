@@ -1,5 +1,6 @@
-import { Landmark } from 'lucide-react'
+import { PiBankDuotone, PiCalendarDuotone } from 'react-icons/pi'
 import { Reveal } from '../hooks/useReveal'
+import SectionHead from './SectionHead'
 
 const POINTS = [
   'Managed and allocated a club budget of ₹50,000+ for annual fitness events and workshops',
@@ -13,21 +14,20 @@ export default function Leadership() {
   return (
     <section id="leadership" className="section">
       <div className="wrap">
+        <SectionHead num="08" kicker="Leadership" title="Beyond the" script="code" />
         <Reveal>
-          <p className="section-kicker">07 — Lead</p>
-          <h2 className="section-title">Leadership</h2>
-        </Reveal>
-        <Reveal delay={80}>
-          <article className="card lead-card" style={{ marginTop: '1.5rem' }}>
-            <span className="icon-btn" style={{ width: 56, height: 56, pointerEvents: 'none', flexShrink: 0 }}>
-              <Landmark size={24} />
-            </span>
+          <article className="card lead-card">
+            <span className="icon-tile" style={{ width: 56, height: 56 }}><PiBankDuotone size={28} /></span>
             <div>
               <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.25rem', fontWeight: 800 }}>Treasurer</h3>
-                <span className="chip">Active</span>
+                <h3>Treasurer</h3>
+                <span className="chip"><PiCalendarDuotone size={15} /> 2025 – Present</span>
               </div>
-              <p style={{ color: 'var(--accent)', fontWeight: 600, marginTop: 6 }}>Fit India Club — Coimbatore Institute of Technology</p>
+              <p className="org">FIT INDIA Club, Coimbatore Institute of Technology</p>
+              <p className="summary">
+                I manage the club&apos;s budget, expense tracking and event finances for events with 100+ participants,
+                working with a cross-functional student committee to plan and account for every event&apos;s spending.
+              </p>
               <ul>
                 {POINTS.map((p) => <li key={p}>{p}</li>)}
               </ul>

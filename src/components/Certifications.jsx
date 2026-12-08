@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Award, ExternalLink, FileText } from 'lucide-react'
+import { PiCertificateDuotone, PiFilePdfDuotone, PiArrowSquareOutBold, PiEyeDuotone } from 'react-icons/pi'
 import { Reveal } from '../hooks/useReveal'
+import SectionHead from './SectionHead'
 import mernCert from '../assets/mern.jpg'
 import sqlCert from '../assets/sql_mastery.jpg'
 import linuxCert from '../assets/linux.jpg'
@@ -36,7 +37,7 @@ const CERTS = [
   {
     id: 3,
     name: 'Full Stack Development (MERN)',
-    issuer: 'Certification Authority',
+    issuer: 'EDU TANTR',
     date: 'Aug – Nov 2025',
     category: 'webdev',
     asset: mernCert,
@@ -69,7 +70,7 @@ const CERTS = [
   {
     id: 6,
     name: 'SQL Mastery',
-    issuer: 'Datalytics Club',
+    issuer: 'Datalytics, CIT',
     date: '2024',
     category: 'systems',
     asset: sqlCert,
@@ -93,40 +94,34 @@ export default function Certifications() {
   return (
     <section id="certifications" className="section">
       <div className="wrap">
-        <Reveal>
-          <p className="section-kicker">06 — Proof</p>
-          <h2 className="section-title">Certifications</h2>
-        </Reveal>
-        <div className="filter-row">
+        <SectionHead num="07" kicker="Certifications" title="Always" script="learning" />
+        <div className="filter-row" role="group" aria-label="Filter certifications">
           {FILTERS.map((f) => (
-            <button key={f.id} className={`filter-btn${filter === f.id ? ' on' : ''}`} onClick={() => setFilter(f.id)}>{f.label}</button>
+            <button key={f.id} className={`filter-btn${filter === f.id ? ' on' : ''}`} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>
           ))}
         </div>
         <div className="cert-grid">
           {list.map((c, i) => (
-            <Reveal key={c.id} delay={i * 40}>
+            <Reveal key={c.id} delay={(i % 2) * 70} style={{ height: '100%' }}>
               <article className="card project-card">
                 {c.assetType === 'image' ? (
-                  <img src={c.asset} alt="" style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 10, border: '1px solid var(--border)' }} />
+                  <img className="cert-thumb" src={c.asset} alt={`${c.name} certificate`} loading="lazy" />
                 ) : (
-                  <div style={{ height: 120, borderRadius: 10, background: 'var(--accent-soft)', display: 'grid', placeItems: 'center' }}>
-                    <FileText size={36} color="var(--accent)" />
-                  </div>
+                  <div className="cert-thumb pdf"><PiFilePdfDuotone size={44} /></div>
                 )}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Award size={18} color="var(--accent)" />
-                  <h3>{c.name}</h3>
+                <div className="top">
+                  <span className="icon-tile" style={{ width: 40, height: 40, borderRadius: 12 }}><PiCertificateDuotone size={22} /></span>
+                  <div>
+                    <h3>{c.name}</h3>
+                    <p className="tagline">{c.issuer} · {c.date}</p>
+                  </div>
                 </div>
-                <p>{c.issuer} · {c.date}</p>
+                <ul>{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 <div className="tech-pills">{c.tags.map((t) => <span key={t}>{t}</span>)}</div>
                 <div className="card-actions">
-                  <a className="btn btn-ghost" href={c.asset} target="_blank" rel="noreferrer" style={{ minHeight: 42, padding: '0.4rem 0.9rem' }}>
-                    View
-                  </a>
+                  <a className="btn btn-ghost btn-sm" href={c.asset} target="_blank" rel="noreferrer"><PiEyeDuotone size={17} /> View certificate</a>
                   {c.credlyLink && (
-                    <a className="icon-btn" href={c.credlyLink} target="_blank" rel="noreferrer" aria-label="Credly badge">
-                      <ExternalLink size={16} />
-                    </a>
+                    <a className="btn btn-primary btn-sm" href={c.credlyLink} target="_blank" rel="noreferrer">Credly badge <PiArrowSquareOutBold size={15} /></a>
                   )}
                 </div>
               </article>

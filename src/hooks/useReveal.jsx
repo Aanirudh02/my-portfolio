@@ -10,6 +10,10 @@ export function useReveal({ threshold = 0.1, rootMargin = '0px 0px -50px 0px' } 
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true)
+      return
+    }
     const rect = el.getBoundingClientRect()
     if (rect.top < window.innerHeight) {
       setVisible(true)

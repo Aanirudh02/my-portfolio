@@ -1,16 +1,6 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { PiEnvelopeSimpleDuotone, PiMapPinDuotone, PiPhoneDuotone, PiDownloadSimpleBold } from 'react-icons/pi'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
-
-const LINKS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'hackathons', label: 'Hackathons' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact', label: 'Contact' },
-]
+import { EMAIL, PHONE, GITHUB, LINKEDIN, NAV_LINKS, RESUME, RESUME_NAME } from '../data/site'
 
 export default function Footer() {
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -20,43 +10,39 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <div className="brand" style={{ marginBottom: '0.7rem' }}>
-              <span className="brand-mark">AA</span>
-              <span className="brand-name">Aanirudh</span>
-            </div>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, maxWidth: 280 }}>
-              Full-Stack Developer · AI Engineer · MSc Software Systems at Coimbatore Institute of Technology
+            <div className="brand-name" style={{ fontSize: '2.4rem', marginBottom: '0.5rem' }}>Aanirudh</div>
+            <p style={{ lineHeight: 1.7, maxWidth: 300 }}>
+              Full-stack developer · M.Sc. Software Systems at Coimbatore Institute of Technology
             </p>
+            <a className="btn btn-ghost btn-sm" href={RESUME} download={RESUME_NAME} style={{ marginTop: '1rem' }}>
+              <PiDownloadSimpleBold size={16} /> Resume
+            </a>
           </div>
           <div>
             <h4>Quick links</h4>
-            {LINKS.map((l) => (
-              <button key={l.id} type="button" onClick={() => scrollTo(l.id)}>{l.label}</button>
-            ))}
+            <div className="footer-links">
+              {NAV_LINKS.map((l) => (
+                <button key={l.id} type="button" onClick={() => scrollTo(l.id)}>{l.label}</button>
+              ))}
+            </div>
           </div>
-          <div>
+          <div className="footer-contact">
             <h4>Get in touch</h4>
-            <p style={{ display: 'flex', gap: 8, alignItems: 'flex-start', color: 'var(--text-muted)', marginBottom: 8 }}>
-              <Mail size={16} /> aanirudhch@gmail.com
-            </p>
-            <p style={{ display: 'flex', gap: 8, alignItems: 'flex-start', color: 'var(--text-muted)', marginBottom: 8 }}>
-              <MapPin size={16} /> Coimbatore Institute of Technology, Tamil Nadu, India
-            </p>
-            <p style={{ display: 'flex', gap: 8, alignItems: 'center', color: 'var(--text-muted)' }}>
-              <Phone size={16} /> +91 70101 86524
-            </p>
+            <p><PiEnvelopeSimpleDuotone size={17} /> <a href={`mailto:${EMAIL}`} style={{ textDecoration: 'none' }}>{EMAIL}</a></p>
+            <p><PiPhoneDuotone size={17} /> <a href={`tel:${PHONE.replace(/\s/g, '')}`} style={{ textDecoration: 'none' }}>{PHONE}</a></p>
+            <p><PiMapPinDuotone size={17} /> Coimbatore, Tamil Nadu, India</p>
           </div>
           <div>
             <h4>Connect</h4>
             <div style={{ display: 'flex', gap: 8 }}>
-              <a className="icon-btn" href="https://github.com/Aanirudh02" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub size={18} /></a>
-              <a className="icon-btn" href="https://www.linkedin.com/in/aanirudh-purushothaman/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin size={18} /></a>
+              <a className="icon-btn" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub size={18} /></a>
+              <a className="icon-btn" href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin size={18} /></a>
             </div>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© 2026 Aanirudh · All rights reserved</p>
-          <p>CIT · M.Sc Software Systems</p>
+          <p>© 2026 Aanirudh P · All rights reserved</p>
+          <p>Made with care in Coimbatore</p>
         </div>
       </div>
     </footer>
