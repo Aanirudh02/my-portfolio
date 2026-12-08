@@ -354,7 +354,7 @@ h1, h2, h3, h4, h5 { font-family: 'Quicksand', sans-serif; font-weight: 700; lin
   border-radius: 18px;
   padding: 1.1rem 1.25rem;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 .panel b { display: block; font-family: 'Quicksand', sans-serif; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--panel-accent); line-height: 1.2; }

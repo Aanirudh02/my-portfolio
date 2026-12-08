@@ -68,7 +68,6 @@ export default function Hero() {
 
           <div className="panel" role="list" aria-label="Highlights">
             <div role="listitem"><b>6 months</b><span>internship at IMIK Technologies</span></div>
-            <div role="listitem"><b>28k → 500</b><span>SQL queries per price review</span></div>
             <div role="listitem"><b>8.02</b><span>CGPA at CIT</span></div>
           </div>
         </div>
